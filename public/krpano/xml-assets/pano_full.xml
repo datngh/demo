@@ -1,0 +1,363 @@
+<!--
+    krpano - full panorama configuration
+    This file defines the complete panorama configuration with advanced hotspot management, drag functionality, and comprehensive annotation system
+-->
+
+<krpano syncother="true" loadcomplete="true" islocked="false" version="1.21.2" movinghotspot="none" plotnumber="">
+    
+    <!-- ========================================
+         INCLUDES
+         ======================================== -->
+    <!-- Include tooltips.xml file to use tooltip styles -->
+    <include url='./tooltips.xml' />
+    
+    <!-- Include actions.xml file to use shared actions -->
+    <include url='./actions.xml' />
+    
+    <!-- Include pano_full_styles.xml file to use all style definitions -->
+    <include url='./pano_full_styles.xml' />
+
+    <!-- ========================================
+         VIEW & CONTROL SETTINGS
+         ======================================== -->
+    <!-- View and control settings for panorama -->
+    <view limitview="lookat" />
+    <contextmenu versioninfo="false" fullscreen="false" />
+
+    <!-- ========================================
+         EVENTS
+         ======================================== -->
+    <!-- Event handlers -->
+    <events 
+        onloadcomplete="set(loadcomplete,true);" 
+        onclick="screentosphere(mouse.x, mouse.y, mouseath, mouseatv); js(get_mouse_position()); js(get_stair_position()); js(get_set_annotation_position());" />
+
+    <!-- ========================================
+         ACTIONS
+         ======================================== -->
+    
+    <!-- Action to handle hotspot drop -->
+    <action name="drop_hotspot">
+        screentosphere(init_x, init_y, init_h, init_v);
+        screentosphere(drop_x, drop_y, drop_h, drop_v);
+    </action>
+
+    <!-- Action to handle hotspot dragging -->
+    <action name="drag_hotspot">
+        if(islocked,
+            spheretoscreen(ath, atv, hotspotcenterx, hotspotcentery, calc(mouse.stagex LT stagewidth/2 ? 'l' : 'r'););
+            sub(drag_adjustx, mouse.stagex, hotspotcenterx);
+            sub(drag_adjusty, mouse.stagey, hotspotcentery);
+            set(init_x, get(hotspotcenterx));
+            set(init_y, get(hotspotcentery));
+            asyncloop(pressed,
+                sub(dx, mouse.stagex, drag_adjustx);
+                sub(dy, mouse.stagey, drag_adjusty);
+                set(drop_x, get(dx));
+                set(drop_y, get(dy));
+                screentosphere(dx, dy, ath, atv);
+
+                <!-- Handle head point dragging -->
+                if(%2 == 'head',
+                    set(hotspot[polyline-%1].point[0].ath,get(ath));
+                    set(hotspot[polyline-%1].point[0].atv,get(atv));
+                );
+
+                <!-- Handle middle point dragging -->
+                if(%2 == 'middle',
+                    set(hotspot[polyline-%1].point[1].ath,get(ath));
+                    set(hotspot[polyline-%1].point[1].atv,get(atv));
+                    set(hotspot[polyline2-%1].point[0].ath,get(ath));
+                    set(hotspot[polyline2-%1].point[0].atv,get(atv));
+                );
+
+                <!-- Handle tail point dragging -->
+                if(%2 == 'tail',
+                    set(hotspot[polyline2-%1].point[1].ath,get(ath));
+                    set(hotspot[polyline2-%1].point[1].atv,get(atv));
+                    set(hotspot[tooltip-%1].ath, get(ath));
+                    set(hotspot[tooltip-%1].atv, get(atv));
+                    set(hotspot[text-%1].ath, get(ath));
+                    set(hotspot[text-%1].atv, calc(get(atv) + 2));
+                );
+                
+                <!-- Handle new tour tail dragging -->
+                if(%2 == 'new_tour_tail',
+                    set(hotspot[id-%1].ath,get(ath));
+                    set(hotspot[id-%1].atv,get(atv));
+                );
+
+                <!-- Handle stair dragging -->
+                if(%2 == 'stair',
+                    set(hotspot[stair-%1].ath,get(ath));
+                    set(hotspot[stair-%1].atv,get(atv));
+                    set(hotspot[stair-tooltip-%1].ath,get(ath));
+                    set(hotspot[stair-tooltip-%1].atv,get(atv));
+                );
+                
+                <!-- Handle direction dragging -->
+                if (%2 == 'direction',
+                    set(hotspot[drag-%1].ath,get(ath));
+                    set(hotspot[drag-%1].atv,get(atv));
+                    set(hotspot[arrow-tooltip-%1].ath, get(ath));
+                    set(hotspot[arrow-tooltip-%1].atv, get(atv));
+                );
+
+                set(hotspot[drag-%1].ath,get(ath));
+                set(hotspot[drag-%1].atv,get(atv));
+            );
+        );
+    </action>
+
+    <!-- Action to hide temporary hotspots -->
+    <action name="hide_temp_hotspot">
+        set(hotspot[temp_circle_style].visible, false);
+        set(hotspot[temp_circle_middle_style].visible, false);
+        set(hotspot[temp_polyline_style].visible, false);
+        set(hotspot[temp_polyline_style].points, '');
+        set(hotspot[temp_polyline_style2].visible, false);
+        set(hotspot[temp_polyline_style2].points, '');
+    </action>
+
+    <!-- Action to load style for hotspot -->
+    <action name='load_style'>
+        set(hotspot['head-%1'].width,20);
+        set(hotspot['head-%1'].height,20);
+        hotspot['head-%1'].loadstyle('point_style_%2');
+        set(hotspot['middle-%1'].width,10);
+        set(hotspot['middle-%1'].height,10);
+        hotspot['middle-%1'].loadstyle('point_style_%2');
+        hotspot['polyline-%1'].loadstyle('polyline_style_%2');
+        hotspot['polyline2-%1'].loadstyle('polyline_style_%2');
+        hotspot['id-%1'].loadstyle('annotation_style_%2');
+        hotspot['tooltip-%1'].loadstyle('%2_tooltip');
+    </action>
+
+    <!-- Action to add annotation with drag functionality -->
+    <action name="add_annotation">
+        callwhen(loadcomplete,
+            addhotspot('head-%1');
+            set(hotspot['head-%1'].ath,%2);
+            set(hotspot['head-%1'].atv,%3);
+            addhotspot('middle-%1');
+            set(hotspot['middle-%1'].ath,%4);
+            set(hotspot['middle-%1'].atv,%5);
+            addhotspot('polyline-%1');
+            set(hotspot['polyline-%1'].point[0].ath,%2);
+            set(hotspot['polyline-%1'].point[0].atv,%3);
+            set(hotspot['polyline-%1'].point[1].ath,%4);
+            set(hotspot['polyline-%1'].point[1].atv,%5);
+            addhotspot('polyline2-%1');
+            set(hotspot['polyline2-%1'].point[0].ath,%4);
+            set(hotspot['polyline2-%1'].point[0].atv,%5);
+            set(hotspot['polyline2-%1'].point[1].ath,%6);
+            set(hotspot['polyline2-%1'].point[1].atv,%7);
+            addhotspot('id-%1');
+            set(hotspot['id-%1'].ath,%6);
+            set(hotspot['id-%1'].atv,%7);
+            
+            <!-- Set drag handlers for each point -->
+            set(hotspot['head-%1'].ondown, drag_hotspot(%1,'head'););
+            set(hotspot['head-%1'].onup,if(islocked,drop_hotspot();js(handle_drag_end(%1,'head'));););
+            set(hotspot['middle-%1'].ondown, drag_hotspot(%1, 'middle'););
+            set(hotspot['middle-%1'].onup,if(islocked,drop_hotspot();js(handle_drag_end(%1,'middle'));););
+            set(hotspot['id-%1'].onclick,if(islocked,js(handle_click_annotation(%1););););
+            set(hotspot['id-%1'].ondown,drag_hotspot(%1, 'tail'););
+            set(hotspot['id-%1'].onup,if(islocked, drop_hotspot();js(handle_drag_end(%1));););
+
+            <!-- Add tooltip if needed -->
+            if(%10,
+                addhotspot('tooltip-%1');
+                set(hotspot['tooltip-%1'].ath,%6);
+                set(hotspot['tooltip-%1'].atv,%7);
+                set(hotspot['tooltip-%1'].enabled,false);
+                set(hotspot['tooltip-%1'].capture,false);
+            );
+
+            <!-- Classify style by annotation type -->
+            if(%8 == 10, load_style(%1,'architect'););
+            if(%8 == 20, load_style(%1,'aircon'););
+            if(%8 == 30, load_style(%1,'electricity'););
+            if(%8 == 50, load_style(%1,'fire'););
+            if(%8 == 60, load_style(%1,'flood'););
+            if(%8 == 70, load_style(%1,'earthquake'););
+            if(%8 == 80, load_style(%1,'volcano'););
+            if(%8 == 90, load_style(%1,'tradition'););
+            if(%8 == 100, load_style(%1,'equipment'););
+            if(%8 == 110, load_style(%1,'lifeline'););
+            if(%8 == 40,
+                load_style(%1,'memo');
+                set(hotspot['id-%1'].text,%9);
+                set(hotspot['text-%1'].atv, calc(%7 - hotspot['id-%1'].height/2));
+                set(hotspot['text-%1'].oy, 10);
+            );
+        );
+        
+        <!-- Set visibility for all components -->
+        set(hotspot['head-%1'].visible,%11);
+        set(hotspot['middle-%1'].visible,%11);
+        set(hotspot['polyline-%1'].visible,%11);
+        set(hotspot['polyline2-%1'].visible,%11);
+        set(hotspot['id-%1'].visible,%11);
+        set(hotspot['tooltip-%1'].visible,%11);
+        
+        <!-- Add text annotation -->
+        addhotspot('text-%1');
+        set(hotspot['text-%1'].ath,%6);
+        set(hotspot['text-%1'].atv, calc(%7 + 2));
+        set(hotspot['text-%1'].html, %12);
+        set(hotspot['text-%1'].enabled,false);
+        set(hotspot['text-%1'].capture,false);
+        
+        set(hotspot['text-%1'].visible, %11);
+        
+        <!-- style for anotation name set with memo type = 40 hidden name set -->
+        if(%8 == 10, hotspot['text-%1'].loadstyle('annotation_text_style_architect'););
+        if(%8 == 20, hotspot['text-%1'].loadstyle('annotation_text_style_aircon'););
+        if(%8 == 30, hotspot['text-%1'].loadstyle('annotation_text_style_electricity'););
+        if(%8 == 50, hotspot['text-%1'].loadstyle('annotation_text_style_fire'););
+        if(%8 == 60, hotspot['text-%1'].loadstyle('annotation_text_style_flood'););
+        if(%8 == 70, hotspot['text-%1'].loadstyle('annotation_text_style_earthquake'););
+        if(%8 == 80, hotspot['text-%1'].loadstyle('annotation_text_style_volcano'););
+        if(%8 == 90, hotspot['text-%1'].loadstyle('annotation_text_style_tradition'););
+        if(%8 == 100, hotspot['text-%1'].loadstyle('annotation_text_style_equipment'););
+        if(%8 == 110, hotspot['text-%1'].loadstyle('annotation_text_style_lifeline'););
+    </action>
+
+    <!-- Action to add new tour annotation with drag functionality -->
+    <action name="add_new_tour_annotation">
+     callwhen(loadcomplete,
+        addhotspot('id-%1');
+        set(hotspot['id-%1'].ath, %2);
+        set(hotspot['id-%1'].atv, %3);
+        set(hotspot['id-%1'].visible, %5);
+        set(hotspot['id-%1'].enabled, true);
+        set(hotspot['id-%1'].capture, true);
+
+        set(hotspot['id-%1'].onclick,if(islocked,js(handle_click_annotation(%1););););
+        set(hotspot['id-%1'].ondown,drag_hotspot( %1, 'new_tour_tail'););
+        set(hotspot['id-%1'].onup,if(islocked, drop_hotspot();js(handle_drag_end(%1));););
+        
+        if(%4 == 120, load_style(%1,'image'););
+        if(%4 == 130, load_style(%1,'movie'););
+        if(%4 == 140, load_style(%1,'info'););
+     );
+    </action>
+   
+    <!-- Action to add tripod -->
+    <action name="add_tripod">
+        addhotspot('tripod');
+        set(hotspot['tripod'].url,%1);
+        hotspot['tripod'].loadstyle('tripod-style');
+        set(hotspot['tripod'].ath,"0.000");
+        set(hotspot['tripod'].atv,"90.000");
+        set(hotspot['tripod'].rotatewithview,"false");
+        set(hotspot['tripod'].handcursor,"false");
+        set(hotspot['tripod'].enabled,"false");
+    </action>
+
+    <!-- Action to add stairway with drag functionality -->
+    <action name="add_stairway">
+        callwhen(loadcomplete,
+            addhotspot('stair-%1');
+            hotspot['stair-%1'].loadstyle('hotspot_arrow');
+            set(hotspot['stair-%1'].ath,%2);
+            set(hotspot['stair-%1'].atv,%3);
+            addhotspot('stair-tooltip-%1');
+            hotspot['stair-tooltip-%1'].loadstyle('stair_tooltip');
+            set(hotspot['stair-tooltip-%1'].text, %6);
+            set(hotspot['stair-tooltip-%1'].ath, %2);
+            set(hotspot['stair-tooltip-%1'].atv, %3);
+            set(hotspot['stair-tooltip-%1'].onclick, '');
+            set(hotspot['stair-%1'].onclick,
+                js(handle_click_stair(%1, get(hotspot['stair-%1'].ath), get(hotspot['stair-%1'].atv), %4, %5););
+            );
+        );
+        set(hotspot['stair-%1'].ondown, drag_hotspot('%1', 'stair'););
+        set(hotspot['stair-%1'].onup,
+            if(islocked, drop_hotspot();js(handle_update_stair_position(%1, get(drop_h), get(drop_v), %4, %5);););
+        );
+    </action>
+
+    <!-- Action to add direction arrow with drag functionality -->
+    <action name="add_direction">
+        callwhen(loadcomplete,
+            addhotspot('arrow-%1');
+            hotspot['arrow-%1'].loadstyle('hotspot_arrow');
+            set(hotspot['arrow-%1'].ath, %2);
+            set(hotspot['arrow-%1'].atv, %3);
+            addhotspot('arrow-tooltip-%1');
+            hotspot['arrow-tooltip-%1'].loadstyle('hotspot_tooltip');
+            set(hotspot['arrow-tooltip-%1'].text, %4);
+            set(hotspot['arrow-tooltip-%1'].ath, %2);
+            set(hotspot['arrow-tooltip-%1'].atv, %3);
+            set(hotspot['arrow-%1'].onclick,
+                js(handle_redirect(%5, get(hotspot['arrow-%1'].ath), get(hotspot['arrow-%1'].atv)););
+            );
+        );
+        set(hotspot[arrow-%1].ondown, drag_hotspot('%1', 'direction'););
+        set(hotspot[arrow-%1].onup,
+            if(islocked, drop_hotspot();js(handle_update_direction(%1, get(drop_h), get(drop_v));););
+        );
+    </action>
+    
+  <action name="remove_annotation">
+    removehotspot(head-%1);
+    removehotspot(polyline-%1);
+    removehotspot(middle-%1);
+    removehotspot(polyline2-%1);
+    removehotspot(id-%1);
+    removehotspot(tooltip-%1);
+    removehotspot(text-%1);
+  </action>
+  
+  <action name="remove_stairway">
+    removehotspot(stair-%1);
+    removehotspot(stair-tooltip-%1);
+  </action>
+
+  <action name="remove_all_hotspot">
+    for(set(i,0), i LT hotspot.count, inc(i),
+      if(hotspot[get(i)].name != temp_circle_style,
+        if(hotspot[get(i)].name != temp_circle_middle_style,
+          if(hotspot[get(i)].name != temp_polyline_style,
+            if(hotspot[get(i)].name != temp_polyline_style2,
+              removehotspot(get(hotspot[get(i)].name));
+              dec(i);
+            );
+          );
+        );
+      );
+    );
+  </action>
+  
+  <action name="show_all_hotspot">
+    for(set(i,0), i LT hotspot.count, inc(i),
+      if(hotspot[get(i)].name != temp_circle_style,
+        if(hotspot[get(i)].name != temp_circle_middle_style,
+          if(hotspot[get(i)].name != temp_polyline_style,
+            if(hotspot[get(i)].name != temp_polyline_style2,
+              if(contains(hotspot[get(i)].name, 'arrow'),
+                ,
+                if(contains(hotspot[get(i)].name, 'stair'),
+                  ,
+                  if(hotspot[get(i)].name != tripod,
+                    set(hotspot[get(i)].visible,%1);
+                  );
+                );
+              );
+            );
+          );
+        );
+      );
+    );
+  </action>
+  
+  <preview type="SPHERE" url="%$preview%" />
+  <image>
+    <preload>true</preload>
+    <cube url="%$url%" if="pano_type == 'cube'" />
+    <sphere url="%$url%" if="pano_type == 'sphere'" />
+  </image>
+
+</krpano>

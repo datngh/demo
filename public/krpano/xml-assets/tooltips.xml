@@ -1,0 +1,121 @@
+<!--
+	krpano - tooltips example (for Flash and HTML5)
+    File này định nghĩa các style và layer cho tooltip trong krpano viewer
+-->
+
+<krpano>
+
+    <!-- ========================================
+         PREVIEW SETTINGS
+         ======================================== -->
+    <!-- Cài đặt preview cho panorama - hiển thị grid pattern -->
+    <preview
+        type="grid(cube,32,32,256,0x223344,0x000011,0xFFFFFF);"
+        details="8" />
+
+    <!-- ========================================
+         HOTSPOT STYLES
+         ======================================== -->
+    
+    <!-- Style cho hotspot có thể kéo thả (draggable) -->
+    <style
+        name="draghotspot"
+        distorted="true"
+        ondown="spheretoscreen(ath, atv, hotspotcenterx, hotspotcentery); 
+                sub(drag_adjustx, mouse.stagex, hotspotcenterx); 
+                sub(drag_adjusty, mouse.stagey, hotspotcentery); 
+                asyncloop(pressed, 
+                    sub(dx, mouse.stagex, drag_adjustx); 
+                    sub(dy, mouse.stagey, drag_adjusty); 
+                    screentosphere(dx, dy, ath, atv); 
+                );"
+        onclick="oninterrupt(break); 
+                 lookto(get(ath), get(atv), get(view.fov), smooth(), true, true);" />
+  
+    <!-- Style cho hotspot có animation (hiệu ứng chuyển động) -->
+    <style
+        name="hotspot_ani_white"
+        url="../animated-hotspots/hotspot_ani_white_64x64x20.png"
+        crop="0|0|64|64"
+        framewidth="64"
+        frameheight="64"
+        frame="0"
+        lastframe="19"
+        frameanimation="if(loaded, 
+                            inc(frame,1,get(lastframe),0); 
+                            mul(ypos,frame,frameheight); 
+                            txtadd(crop,'0|',get(ypos),'|',get(framewidth),'|',get(frameheight)); 
+                            delayedcall(0.03, if(loaded, frameanimation() ) ); 
+                          );"
+        onloaded="frameanimation();" />
+  
+    <!-- ========================================
+         TOOLTIP STYLE
+         ======================================== -->
+    <!-- Style cho tooltip - hiển thị text và cập nhật vị trí khi hover -->
+    <style
+        name="tooltip"
+        onover="if(skin_lockglow === null, 
+                    copy(skin_lockglow,name); 
+                    skin_buttonglow(get(name),0.3) 
+                  );
+                  copy(layer[tooltip].html, tooltip);
+                  set(layer[tooltip].visible, true);
+                  tween(layer[tooltip].alpha, 1.0, 0.5);
+                  asyncloop(hovering, 
+                      copy(layer[tooltip].x,mouse.stagex); 
+                      copy(layer[tooltip].y,mouse.stagey); 
+                  );"
+        onout="if(skin_lockglow === name, 
+                   ifnot(pressed, 
+                       skin_buttonglow(null);
+                       delete(skin_lockglow); 
+                   )
+                 );
+                 tween(layer[tooltip].alpha, 0.0, 0.25, default, 
+                       set(layer[tooltip].visible,false), 
+                       copy(layer[tooltip].x,mouse.stagex); 
+                       copy(layer[tooltip].y,mouse.stagey); 
+                 );" />
+  
+    <!-- ========================================
+         TOOLTIP LAYER
+         ======================================== -->
+    <!-- Layer hiển thị tooltip text - đây là textfield sẽ hiển thị nội dung tooltip -->
+    <layer
+        name="tooltip"
+        keep="true"
+        url.html5="/assets/textfield.swf"
+        url.flash="%$textfieldpath%"
+        parent="STAGE"
+        visible="false"
+        alpha="0"
+        enabled="false"
+        align="lefttop"
+        edge="bottom"
+        oy="-2"
+        autowidth="true"
+        autoheight="true"
+        background="false"
+        backgroundcolor="0xFFFFFF"
+        backgroundalpha="1.0"
+        bgborder="false"
+        bordercolor="0x000000"
+        borderalpha="1.0"
+        borderwidth="1.0"
+        roundedge="0"
+        bgshadow="0.0"
+        shadowrange="4.0"
+        shadowangle="45"
+        shadowcolor="0x000000"
+        shadowalpha="1.0"
+        txtshadow="1"
+        textshadowrange="6.0"
+        textshadowangle="90"
+        textshadowcolor="0x000000"
+        textshadowalpha="1.0"
+        css="text-align:center; color:#FFFFFF; font-weight:bold; font-size:14px;"
+        html="" />
+  
+</krpano>
+  

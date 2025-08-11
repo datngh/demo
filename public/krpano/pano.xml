@@ -1,0 +1,10 @@
+<krpano>
+  <scene name="sphere">
+    <view hlookat="0" vlookat="0" fovtype="MFOV" fov="90" />
+    <image type="sphere" multires="false">
+      <sphere url="sphere.jpg" />
+    </image>
+    <!-- Thêm hotspot mẫu nếu cần -->
+    <!-- <hotspot name="spot1" ath="0" atv="0" url="hotspot.png" /> -->
+  </scene>
+</krpano>

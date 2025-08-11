@@ -1,0 +1,210 @@
+<!--
+    krpano - panorama preview configuration
+    This file defines the preview configuration for panorama viewer with control bar and basic controls
+-->
+
+<krpano
+  syncother="true"
+  loadcomplete="false"
+  version="1.21.2"
+  movinghotspot="none"
+  plotnumber=""
+  initzoom="0">
+
+  <!-- ========================================
+       INCLUDES
+       ======================================== -->
+  <!-- Include actions.xml file to use shared actions -->
+  <include url="./actions.xml" />
+
+  <!-- ========================================
+       VIEW SETTINGS
+       ======================================== -->
+  <!-- Initial view settings for smooth transitions -->
+  <view 
+    hlookat="0" 
+    vlookat="0" 
+    fov="80" 
+    fovmin="40" 
+    fovmax="120"
+    distortion="0.0"
+    fisheye="0.0"
+    stereographic="false"
+    cubestrip="false"
+    multires="true"
+    progressive="true"
+    smooth="true" />
+
+  <!-- ========================================
+       SKIN SETTINGS
+       ======================================== -->
+  <!-- Interface settings for desktop -->
+  <skin_settings
+    controlbar_offset="7"
+    controlbar_left_and_right_margin="11"
+    whitespace_between_buttons="10"
+    button_size="40" />
+
+  <!-- Interface settings for mobile/tablet -->
+  <skin_settings
+    devices="no-desktop"
+    controlbar_offset="14"
+    controlbar_left_and_right_margin="26"
+    whitespace_between_buttons="12"
+    button_size="80" />
+
+  <!-- ========================================
+       CONTROL BAR LAYER
+       ======================================== -->
+  <!-- Main control bar container -->
+  <layer
+    name="control_bar"
+    visible="true"
+    keep="true"
+    zorder="1"
+    style="style_control_bar">
+    
+    <!-- Control buttons container -->
+    <layer
+      name="control_buttons"
+      style="style_buttons"
+      order="control_btn_ps">
+      
+      <!-- Zoom in button -->
+      <layer
+        name="control_btn_zoom"
+        style="style_btn_zoom|remove_first_view_message_on_down" />
+      
+      <!-- Reset zoom button -->
+      <layer
+        name="control_btn_hp"
+        style="style_btn_ps|remove_first_view_message_on_down"
+        onclick="action(reset_zoom)" />
+      
+      <!-- Zoom out button -->
+      <layer
+        name="control_btn_out"
+        style="style_btn_out|remove_first_view_message_on_down" />
+    </layer>
+  </layer>
+
+  <!-- ========================================
+       VIEW & CONTROL SETTINGS
+       ======================================== -->
+  <!-- View and control settings for panorama -->
+  <view limitview="lookat" />
+  <contextmenu
+    versioninfo="false"
+    fullscreen="false" />
+
+  <!-- ========================================
+       EVENTS
+       ======================================== -->
+  <!-- Event handlers -->
+  <events
+    onloadcomplete="set(loadcomplete,true); preview_to_main_transition();"
+    onmousedown="remove_first_view_message();"
+    onviewchange="if(get(loadcomplete),js(sync_360viewToArc(get(view.hlookat))); set(beforehlookat,get(view.hlookat)));"
+    onclick="screentosphere(mouse.x, mouse.y, mouseath, mouseatv); js(get_mouse_position());" />
+
+  <!-- ========================================
+       ACTIONS
+       ======================================== -->
+  <!-- Action to smoothly transition from preview to main image -->
+  <action name="smooth_preview_to_main">
+    <!-- If we have a preview image, transition smoothly to main image -->
+    if(previewurl != null AND previewurl != '',
+      <!-- Start with preview image, then transition to main -->
+      set(view.alpha, 0.8);
+      tween(view.alpha, 1.0, 1.0, easeinoutquad);
+    );
+  </action>
+
+  <!-- ========================================
+       CONTROL BAR STYLES
+       ======================================== -->
+  <!-- Style for main control bar container -->
+  <style
+    name="style_control_bar"
+    type="container"
+    bgcolor="0x000000"
+    bgalpha="0.0"
+    handcursor="false"
+    align="bottomcenter"
+    width="calc:stagewidth-skin_settings.controlbar_left_and_right_margin*2"
+    height="40"
+    y="get:skin_settings.controlbar_offset" />
+  
+  <!-- Style for buttons container -->
+  <style
+    name="style_buttons"
+    scalechildren="true"
+    type="container"
+    bgcapture="true"
+    align="center"
+    x="0"
+    height="40"
+    width="calc:skin_settings.button_size * 3 + skin_settings.whitespace_between_buttons * 2" />
+
+  <!-- ========================================
+       BUTTON STYLES
+       ======================================== -->
+  <!-- Style for zoom in button -->
+  <style
+    name="style_btn_zoom"
+    url='/krpano/assets/btn_view_white_pc.png'
+    crop="0|0|40|40"
+    align="left"
+    visible="true"
+    alpha="1.0"
+    x="0"
+    onover="set(layer[get(name)].crop,'40|0|40|40');"
+    onout="set(layer[get(name)].crop,'0|0|40|40');"
+    ondown2="set(fov_moveforce,-1);"
+    onup="set(fov_moveforce,0);" />
+  
+  <!-- Style for reset zoom button -->
+  <style
+    name="style_btn_ps"
+    url='/krpano/assets/btn_view_white_pc.png'
+    crop="0|80|40|40"
+    align="left"
+    visible="true"
+    alpha="1.0"
+    x="calc:skin_settings.button_size + skin_settings.whitespace_between_buttons"
+    onover="set(layer[get(name)].crop,'40|80|40|40');"
+    onout="set(layer[get(name)].crop,'0|80|40|40');" />
+  
+  <!-- Style for zoom out button -->
+  <style
+    name="style_btn_out"
+    url='/krpano/assets/btn_view_white_pc.png'
+    crop="0|40|40|40"
+    align="left"
+    visible="true"
+    alpha="1.0"
+    x="calc:skin_settings.button_size * 2 + skin_settings.whitespace_between_buttons * 2"
+    onover="set(layer[get(name)].crop,'40|40|40|40');"
+    onout="set(layer[get(name)].crop,'0|40|40|40');"
+    ondown2="set(fov_moveforce,+1);"
+    onup="set(fov_moveforce,0);" />
+
+  <!-- ========================================
+       UTILITY STYLES
+       ======================================== -->
+  <!-- Style to remove first view message on button down -->
+  <style
+    name="remove_first_view_message_on_down"
+    ondown="ondown2();remove_first_view_message();" />
+
+  <!-- ========================================
+       IMAGE SECTION
+       ======================================== -->
+  <image>
+    <cube url="%$url%" if="pano_type == 'cube'" distortion="0.0" fisheye="0.0" multires="true" progressive="true" />
+    <sphere url="%$url%" if="pano_type == 'sphere'" />
+    <!-- Preview image for smooth loading -->
+    <preview url="%$previewurl%" />
+  </image>
+
+</krpano>

@@ -1,0 +1,553 @@
+<!--
+    krpano - pano_view styles configuration
+    This file contains all style definitions for pano_view.xml panorama configuration
+    Includes basic hotspot styles, polyline styles, point styles, annotation styles, and utility styles
+-->
+
+<krpano>
+
+    <!-- ========================================
+         BASIC HOTSPOT STYLES
+         ======================================== -->
+    <!-- Style for direction arrow -->
+    <style 
+        name="hotspot_arrow" 
+        url='/krpano/assets/arrow_hotspot.png' 
+        width="80" 
+        height="35"
+        scale="1.3" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for basic tooltip -->
+    <style 
+        name="hotspot_tooltip" 
+        type="text" 
+        bg="false"
+        css="text-align:center; color:#FFFFFF; font-family:Noto Sans JP; font-weight:bold; font-size:16px; text-shadow: 0 2px 2px #021120;"
+        width="16" 
+        height="16" 
+        oy="180%" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for stairway tooltip -->
+    <style 
+        name="stair_tooltip" 
+        type="text" 
+        bg="false" 
+        align="center" 
+        width="200" 
+        autoheight="true"
+        css="text-align:center; color:#FFFFFF; font-family:Noto Sans JP; font-weight:bold; font-size:16px; text-shadow: 0 2px 2px #021120; word-break:break-all;"
+        cursor="default" 
+        oy="120%" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+
+    <!-- ========================================
+         POLYLINE STYLES (Lines)
+         ======================================== -->
+    <!-- Style for architectural line -->
+    <style 
+        name="polyline_style_architect" 
+        polyline="true" 
+        zorder="1" 
+        bordercolor='0x454DFF' 
+        scale="1"
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for air conditioning line -->
+    <style 
+        name="polyline_style_aircon" 
+        polyline="true" 
+        zorder="3" 
+        bordercolor='0x02EADC' 
+        scale="1"
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for electrical line -->
+    <style 
+        name="polyline_style_electricity" 
+        polyline="true" 
+        zorder="5" 
+        bordercolor='0xF1AE00'
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for memo line -->
+    <style 
+        name="polyline_style_memo" 
+        polyline="true" 
+        zorder="7" 
+        bordercolor='0xFFFFFF' 
+        scale="1"
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for fire line -->
+    <style 
+        name="polyline_style_fire" 
+        polyline="true" 
+        zorder="14" 
+        bordercolor='0xFF4242' 
+        scale="1"
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for flood line -->
+    <style 
+        name="polyline_style_flood" 
+        polyline="true" 
+        zorder="17" 
+        bordercolor='0x015CB9' 
+        scale="1"
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for earthquake line -->
+    <style 
+        name="polyline_style_earthquake" 
+        polyline="true" 
+        zorder="20" 
+        bordercolor='0xEDE054'
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for volcano line -->
+    <style 
+        name="polyline_style_volcano" 
+        polyline="true" 
+        zorder="23" 
+        bordercolor='0x64A45F' 
+        scale="1"
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for traditional line -->
+    <style 
+        name="polyline_style_tradition" 
+        polyline="true" 
+        zorder="26" 
+        bordercolor='0x4B4B4B'
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for equipment line -->
+    <style 
+        name="polyline_style_equipment" 
+        polyline="true" 
+        zorder="29" 
+        bordercolor='0xA074F8'
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+
+    <!-- Style for lifeline line -->
+    <style 
+        name="polyline_style_lifeline" 
+        polyline="true" 
+        zorder="32" 
+        bordercolor='0xFE7F00'
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+
+    <!-- ========================================
+         POINT STYLES (Start Points)
+         ======================================== -->
+    <!-- Style for architectural start point -->
+    <style 
+        name="point_style_architect" 
+        type="image" 
+        url="/krpano/assets/purple_head.png" 
+        zorder="2"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for air conditioning start point -->
+    <style 
+        name="point_style_aircon" 
+        type="image" 
+        url="/krpano/assets/green_head.png" 
+        zorder="4"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for electrical start point -->
+    <style 
+        name="point_style_electricity" 
+        type="image" 
+        url="/krpano/assets/yellow_head.png" 
+        zorder="6"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for memo start point -->
+    <style 
+        name="point_style_memo" 
+        type="image" 
+        url="/krpano/assets/white_head.png" 
+        zorder="8"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for fire start point -->
+    <style 
+        name="point_style_fire" 
+        type="image" 
+        url="/krpano/assets/red_head.png" 
+        zorder="18"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for flood start point -->
+    <style 
+        name="point_style_flood" 
+        type="image" 
+        url="/krpano/assets/blue_head.png" 
+        zorder="14"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for earthquake start point -->
+    <style 
+        name="point_style_earthquake" 
+        type="image" 
+        url="/krpano/assets/yellowish_head.png"
+        zorder="21" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for volcano start point -->
+    <style 
+        name="point_style_volcano" 
+        type="image" 
+        url="/krpano/assets/lime_head.png" 
+        zorder="24"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for traditional start point -->
+    <style 
+        name="point_style_tradition" 
+        type="image" 
+        url="/krpano/assets/grayish_head.png" 
+        zorder="27"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for equipment start point -->
+    <style 
+        name="point_style_equipment" 
+        type="image" 
+        url="/krpano/assets/light_purple_head.png"
+        zorder="30" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+
+    <!-- Style for lifeline start point -->
+    <style 
+        name="point_style_lifeline" 
+        type="image" 
+        url="/krpano/assets/life_line_start_point.png"
+        zorder="33" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+
+    <!-- ========================================
+         ANNOTATION STYLES (Annotations)
+         ======================================== -->
+    <!-- Style for architectural annotation -->
+    <style 
+        name="annotation_style_architect" 
+        url="/krpano/assets/house_blue.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="2" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for air conditioning annotation -->
+    <style 
+        name="annotation_style_aircon" 
+        url="/krpano/assets/aircon_green.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="4" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for electrical annotation -->
+    <style 
+        name="annotation_style_electricity" 
+        url="/krpano/assets/lightbulb_yellow.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="6" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for memo annotation (text) -->
+    <style 
+        name="annotation_style_memo" 
+        type="text" 
+        distorted="true" 
+        bgcolor="0x000000" 
+        bgalpha="0.5"
+        ox="50%" 
+        padding="5 10" 
+        minwidth="300" 
+        autoheight="true" 
+        bgborder="0,0,0,3 0xFFFFFF"
+        css="text-align:left; color:#FFFFFF; font-family:Noto Sans JP; font-weight:bold; font-size:12px; word-break:break-all;"
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for fire annotation -->
+    <style 
+        name="annotation_style_fire" 
+        url="/krpano/assets/fire_hotspot.png" 
+        type="image" 
+        bgcolor=""
+        bgalpha="" 
+        zorder="16" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder="" 
+        align="center"
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for flood annotation -->
+    <style 
+        name="annotation_style_flood" 
+        url="/krpano/assets/flood_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="19" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for earthquake annotation -->
+    <style 
+        name="annotation_style_earthquake" 
+        url="/krpano/assets/earthquake_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="22" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for volcano annotation -->
+    <style 
+        name="annotation_style_volcano" 
+        url="/krpano/assets/volcano_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="25" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for traditional annotation -->
+    <style 
+        name="annotation_style_tradition" 
+        url="/krpano/assets/tradition_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="28" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for equipment annotation -->
+    <style 
+        name="annotation_style_equipment" 
+        url="/krpano/assets/equipment_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="31" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+
+    <!-- Style for lifeline annotation -->
+    <style 
+        name="annotation_style_lifeline" 
+        url="/krpano/assets/life_line.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="34" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" />
+    
+    <!-- Style for image annotation -->
+    <style 
+        name="annotation_style_image" 
+        url="/krpano/assets/image_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="34" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" 
+    />
+    
+    <!-- Style for movie annotation -->
+    <style 
+        name="annotation_style_movie" 
+        url="/krpano/assets/movie_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="34" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false" 
+    />
+    
+    <!-- Style for info annotation -->
+    <style 
+        name="annotation_style_info" 
+        url="/krpano/assets/info_hotspot.png" 
+        type="image"
+        bgcolor="" 
+        bgalpha="" 
+        zorder="34" 
+        ox="0" 
+        padding="" 
+        width="50" 
+        height="50" 
+        bgborder=""
+        align="center" 
+        scale="1" 
+        zoom="true" 
+        capture="false"
+    />
+
+    <!-- ========================================
+         UTILITY STYLES
+         ======================================== -->
+    <!-- Style for tripod -->
+    <style 
+        name="tripod-style" 
+        type="image" 
+        bgcolor="" 
+        bgalpha="" 
+        zorder="30"
+        padding="" 
+        width="150" 
+        height="150" 
+        bgborder="" 
+        align="center" 
+        scale="1" 
+        zoom="true" />
+
+</krpano> 

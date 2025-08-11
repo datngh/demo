@@ -1,0 +1,90 @@
+<!--
+    krpano - common actions
+    This file contains shared actions that can be used across multiple panorama XML files
+-->
+
+<krpano>
+    <!-- Mouse and touch control settings -->
+<control touchzoom="true" touchfriction="0.0" fovfriction="0.8" fovspeed="3.0" mousefovchange="1.0" mousefriction="0.0" mousespeed="10.0" mouseaccelerate="1.0" zoomoutcursor="false" zoomtocursor="false" touchtype="drag2d" mousetype="drag2d" />
+    <!-- Event handler for when loading actually completes -->
+    <events onloadcomplete="set(loadcomplete,true);" onclick="screentosphere(mouse.x, mouse.y, mouseath, mouseatv); js(get_mouse_position()); js(get_stair_position()); js(get_set_annotation_position());" />
+
+    <!-- View settings for panorama -->
+    <view 
+        hlookat="0" 
+        vlookat="0" 
+        distortion="0.0" 
+        fov="80" 
+        fovmin="40" 
+        fovmax="100"
+        fisheye="0.0"
+        stereographic="false"
+        cubestrip="false"
+        smooth="true"
+    />
+
+    <scene name="cube_scene">
+        <preview url="%$preview_url%" />
+        <image>
+            <cube url="%$cube_url%" />    
+        </image>
+    </scene>
+
+    <scene name="sphere_scene">
+        <preview url="%$preview_url%" />
+        <image>
+            <sphere url="%$sphere_url%" />
+        </image>
+    </scene>
+
+    <!-- Action for load  sence cube -->
+    <action name="load_pano_image">
+        set(cube_url, %1);
+        set(preview_url, %5);
+        set(showpreview, true);
+        
+        set(scene[cube_scene].preview.url, %5);
+        set(scene[cube_scene].image.cube.url, %1);
+       
+        loadscene(cube_scene, null, MERGE, BLEND(1.0));
+
+        set(view.hlookat, %2);
+        set(view.vlookat, %3);
+        set(view.fov, %4);
+    </action>
+
+    <!-- Action for load  sence sphere -->
+    <action name="load_pano_image_basic">
+        set(sphere_url, %1);
+        set(preview_url, %5);
+        set(showpreview, true);
+
+        set(scene[sphere_scene].preview.url, %5);        
+        set(scene[sphere_scene].image.sphere.url, %1);     
+        
+        loadscene(sphere_scene, null, MERGE, BLEND(1.0));
+
+        set(view.hlookat, %2);
+        set(view.vlookat, %3);
+        set(view.fov, %4);
+    </action>
+
+    <!-- Action to remove all hotspots -->
+    <action name="remove_all_hotspot">
+        for(set(i,0), i LT hotspot.count, inc(i),
+            removehotspot(get(hotspot[get(i)].name));
+            dec(i);
+        );
+    </action>
+
+    <!-- Action to remove first view message -->
+    <action name="remove_first_view_message">
+        tween(layer[set_first_view_message].alpha, 0.0, 1);
+    </action>
+    
+    <!-- Action to reset zoom to initial value -->
+    <action name="reset_zoom">
+        zoomto(get(initzoom), smooth())
+    </action>
+
+</krpano> 
